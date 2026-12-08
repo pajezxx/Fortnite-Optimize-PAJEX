@@ -1,0 +1,32 @@
+# ============================================================
+#  PAJEX — configuração padrão
+#  Copie para ~/.pajex.conf ou deixe o PAJEX criar sozinho.
+#  Criado por Pajezx
+# ============================================================
+
+# Perfil: ultra | insane | safe
+PAJEX_PROFILE='ultra'
+
+# Resolução: 540 | 600 | 720 | 900
+PAJEX_RES='600'
+
+# Downscale do jogo: 0.3 | 0.4 | 0.5 | 0.6 | 0.7
+PAJEX_DOWNSCALE='0.3'
+
+# FPS do GameUserSettings.ini: 30 | 60
+PAJEX_FPS='30'
+
+# Google Play Services: 0 = desativar | 1 = manter
+PAJEX_KEEP_GMS='0'
+
+# Guardião térmico: 1 = on | 0 = off
+PAJEX_THERMAL_GUARD='1'
+
+# Temperatura máxima antes de reduzir a GPU: 88 | 90 | 92 | 95
+PAJEX_TEMP_MAX='92'
+
+# Contagem antes de abrir o jogo: 0 | 5 | 10 | 15 | 20
+PAJEX_COUNTDOWN='10'
+
+# Velocidade da interface: 1.0 | 1.6 | 1.8 | 2.0 | 2.2 | 2.4
+PAJEX_PACE='1.8'
