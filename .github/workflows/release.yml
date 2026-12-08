@@ -1,0 +1,68 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publicar release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir versão
+        run: |
+          set -e
+          tag="${GITHUB_REF_NAME#v}"
+          file="$(tr -d '[:space:]' < VERSION)"
+          echo "tag=$tag arquivo=$file"
+          test "$tag" = "$file"
+
+      - name: Validar scripts
+        run: |
+          set -e
+          for f in core/* install.sh uninstall.sh update.sh tools/package.sh; do
+            bash -n "$f"
+          done
+
+      - name: Gerar zip
+        run: bash tools/package.sh
+
+      - name: Publicar
+        uses: softprops/action-gh-release@v2
+        with:
+          name: PAJEX ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            release/PAJEX-*-termux.zip
+            release/SHA256SUMS
+          body: |
+            ## PAJEX ${{ github.ref_name }}
+
+            Otimização para Fortnite no Termux — root e ADB, com interface roxa e contagem regressiva.
+
+            ### Instalação no Termux
+
+            ```bash
+            pkg install -y unzip
+            cd ~
+            unzip PAJEX-*-termux.zip
+            cd PAJEX
+            bash install.sh --deps --run
+            ```
+
+            ### Verificação
+
+            ```bash
+            sha256sum -c SHA256SUMS
+            ```
+
+            Leia `docs/INSTALL.md` para o tutorial completo.
+
+            **Criado por Pajezx.**

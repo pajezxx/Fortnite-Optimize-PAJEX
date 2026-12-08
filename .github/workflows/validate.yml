@@ -1,0 +1,42 @@
+name: validate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  shell:
+    name: Scripts e instalador
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar sintaxe
+        run: |
+          set -e
+          for f in core/* install.sh uninstall.sh update.sh tools/package.sh; do
+            bash -n "$f"
+            echo "ok  $f"
+          done
+
+      - name: Testar instalador em ambiente isolado
+        run: |
+          set -e
+          export PAJEX_ALLOW_NON_TERMUX=1
+          export HOME="$RUNNER_TEMP/home"
+          export PREFIX="$RUNNER_TEMP/prefix"
+          mkdir -p "$HOME" "$PREFIX/bin"
+          bash install.sh
+          test -x "$PREFIX/bin/pajex"
+          test -L "$PREFIX/bin/pajex"
+          test -f "$HOME/fn/pajex"
+          test -f "$HOME/.pajex.conf"
+
+      - name: Empacotar release
+        run: |
+          set -e
+          bash tools/package.sh
+          unzip -t release/PAJEX-*-termux.zip
+          (cd release && sha256sum -c SHA256SUMS)
